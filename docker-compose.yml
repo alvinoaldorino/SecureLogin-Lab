@@ -1,0 +1,24 @@
+services:
+  vulnerable:
+    image: php:8.3-apache
+    container_name: securelogin-vulnerable
+    ports:
+      - "127.0.0.1:8001:80"
+    volumes:
+      - ./vulnerable:/var/www/html
+    command: >
+      bash -c "apt-get update && apt-get install -y libsqlite3-dev &&
+      docker-php-ext-install pdo_sqlite pdo_mysql &&
+      apache2-foreground"
+
+  secure:
+    image: php:8.3-apache
+    container_name: securelogin-secure
+    ports:
+      - "127.0.0.1:8002:80"
+    volumes:
+      - ./secure:/var/www/html
+    command: >
+      bash -c "apt-get update && apt-get install -y libsqlite3-dev &&
+      docker-php-ext-install pdo_sqlite pdo_mysql &&
+      apache2-foreground"

@@ -1,0 +1,5 @@
+vulnerable/storage/*.sqlite
+secure/storage/*.sqlite
+*.log
+.DS_Store
+Thumbs.db
